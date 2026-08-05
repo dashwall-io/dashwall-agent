@@ -1,0 +1,12 @@
+{
+  "name": "dashwall",
+  "description": "Build, feed and verify a live KPI wall with Dashwall — boards, tiles, webhook readings, and reading back what the display actually shows",
+  "version": "0.1.0",
+  "author": {
+    "name": "Dashwall",
+    "url": "https://www.dashwall.io"
+  },
+  "repository": "https://github.com/Dashwall-io/dashwall-agent",
+  "license": "MIT",
+  "homepage": "https://www.dashwall.io/agents"
+}
