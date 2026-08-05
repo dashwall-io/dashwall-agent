@@ -33,6 +33,30 @@ page of the dashboard. See `references/rest-api.md` for endpoints, auth and the 
 
 Both routes reach the same API, so the rest of this document applies either way.
 
+## Where the credential lives
+
+It depends on the route, and one route needs no credential at all:
+
+| Route | Where the credential sits |
+|---|---|
+| Hosted MCP server | Nowhere you can see. The client runs OAuth and keeps the token itself. |
+| Local MCP server | Set once in the MCP client's own config: `claude mcp add dashwall -e DASHWALL_API_KEY=dw_… -- npx -y dashwall-mcp` |
+| REST fallback | `DASHWALL_API_KEY` in the shell environment — that is the only place `curl` picks it up on its own. |
+| Pushing readings only | **Nothing.** The tile's `webhookToken` is the whole authentication, and `add_tile` and `get_board` hand it to you. |
+
+That last row is worth reading twice: an agent whose only job is feeding an existing wall never
+needs a credential at all. Ask for one only when you have to create or change something.
+
+For the REST fallback, the user exports `DASHWALL_API_KEY` in their shell profile, or keeps it
+in the project's `.env` — and if it goes in `.env`, that file must be gitignored before the key
+is written to it.
+
+**If there is no key, ask for one. Do not go looking for it.** Creating a key needs a dashboard
+session, so it is not something you can do on the user's behalf: point them at the Agents page
+of the dashboard and stop there. Never hunt through `.env` files, shell profiles, keychains or
+other projects for a credential that might work, and never write the key into a file you create,
+a command you echo back, or a commit.
+
 ## The one thing people get wrong
 
 `webhookToken` is returned when a tile is **created**, and it is what you need to feed it.

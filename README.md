@@ -34,10 +34,31 @@ Your agent needs a way to reach your account. Two options, and the skill handles
   Install with `claude mcp add --transport http dashwall https://mcp.dashwall.io/mcp`, or see
   [dashwall-mcp](https://www.npmjs.com/package/dashwall-mcp) for Cursor and Codex.
 - **An API key** — create one on the Agents page of your dashboard. It can be read-only, and it
-  can expire. Set it as `DASHWALL_API_KEY`.
+  can expire.
 
 With the MCP server connected the skill uses its tools. Without it, the skill drives the REST
 API directly, which is why it is still useful to an assistant that speaks no MCP at all.
+
+### Where the key goes
+
+There is no `dashwall setup` command and no config file — the skill ships no executable, so the
+key lives wherever the thing making the request already looks:
+
+```sh
+# Running the MCP server locally: set it once, in your MCP client's config
+claude mcp add dashwall -e DASHWALL_API_KEY=dw_your_key_here -- npx -y dashwall-mcp
+
+# No MCP at all: export it, so curl in your agent's shell can see it
+export DASHWALL_API_KEY=dw_your_key_here
+```
+
+A project `.env` works too — just add it to `.gitignore` first. And if your agent only needs to
+*push readings* to a wall that already exists, it needs no key at all: each tile carries its own
+webhook token, and that token is the entire authentication.
+
+The skill is written to ask you for a key rather than go hunting for one, and to stop rather
+than guess — creating a key needs a dashboard login, so it is not something an agent can do for
+you.
 
 ## What is in here
 

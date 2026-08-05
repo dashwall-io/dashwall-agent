@@ -18,6 +18,11 @@ curl https://api.dashwall.io/api/boards -H "Authorization: Bearer $DASHWALL_API_
 - **`dw_…`** — an API key, created on the Agents page of the dashboard.
 - **`dwt_…`** — an OAuth access token, if the client ran the OAuth flow instead.
 
+`$DASHWALL_API_KEY` above is an environment variable the **user** sets, from their shell profile
+or a gitignored project `.env`. There is no config file to read and no login command to run: if
+the variable is empty, the key does not exist yet and only the user can create one. Say so and
+stop — do not search the filesystem for a substitute.
+
 Both carry scopes: `boards:read` to look, `boards:write` to change (which implies reading).
 Scopes are enforced **by HTTP method**, not per endpoint: every safe method (`GET`, `HEAD`)
 needs `boards:read`, and everything else (`POST`, `PATCH`, `PUT`, `DELETE`) needs
