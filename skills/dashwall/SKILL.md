@@ -6,13 +6,14 @@ last-updated: 2026-08-05
 
 # Dashwall
 
-> **Freshness check.** If more than 90 days have passed since `last-updated` above, say so before
-> relying on the payload shapes here. Dashwall sells noticing when data has gone stale; a skill
-> that hides its own age would be a poor advertisement for that.
+> **This skill goes stale the way a tile does.** It was accurate on the `last-updated` date
+> above. Once that is more than 90 days ago, do what the wall does with an ageing reading: keep
+> using it, but say how old it is — mention the date before leaning on the exact payload shapes
+> below.
 >
-> Source: [github.com/dashwall-io/dashwall-agent](https://github.com/dashwall-io/dashwall-agent).
-> Update with `npx skills update`, or `/plugin marketplace update` if it was installed as a
-> Claude Code plugin.
+> Refresh with `npx skills update`, or `/plugin marketplace update` if it arrived as a Claude
+> Code plugin. Source:
+> [github.com/dashwall-io/dashwall-agent](https://github.com/dashwall-io/dashwall-agent).
 
 A Dashwall board is a full-screen wall of tiles, meant to be read from across an office. Each
 tile owns a `webhookToken`; POST a reading to that token and every connected screen animates to
