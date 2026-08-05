@@ -18,7 +18,7 @@
         "name": "Dashwall"
       },
       "homepage": "https://www.dashwall.io/agents",
-      "repository": "https://github.com/Dashwall-io/dashwall-agent",
+      "repository": "https://github.com/dashwall-io/dashwall-agent",
       "license": "MIT",
       "keywords": ["dashboard", "kpi", "metrics", "dashwall", "mcp", "display", "monitoring"],
       "category": "productivity",

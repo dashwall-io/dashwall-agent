@@ -6,7 +6,7 @@
     "name": "Dashwall",
     "url": "https://www.dashwall.io"
   },
-  "repository": "https://github.com/Dashwall-io/dashwall-agent",
+  "repository": "https://github.com/dashwall-io/dashwall-agent",
   "license": "MIT",
   "homepage": "https://www.dashwall.io/agents"
 }

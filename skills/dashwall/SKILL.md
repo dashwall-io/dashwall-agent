@@ -10,7 +10,7 @@ last-updated: 2026-08-05
 > relying on the payload shapes here. Dashwall sells noticing when data has gone stale; a skill
 > that hides its own age would be a poor advertisement for that.
 >
-> Source: [github.com/Dashwall-io/dashwall-agent](https://github.com/Dashwall-io/dashwall-agent).
+> Source: [github.com/dashwall-io/dashwall-agent](https://github.com/dashwall-io/dashwall-agent).
 > Update with `npx skills update`, or `/plugin marketplace update` if it was installed as a
 > Claude Code plugin.
 

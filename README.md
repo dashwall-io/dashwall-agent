@@ -12,13 +12,13 @@ reference material it loads only when it needs it. Nothing here runs on its own.
 **Any agent that reads skills** — Claude Code, Cursor, Codex, Windsurf:
 
 ```sh
-npx skills add Dashwall-io/dashwall-agent
+npx skills add dashwall-io/dashwall-agent
 ```
 
 **Claude Code, as a plugin:**
 
 ```
-/plugin marketplace add Dashwall-io/dashwall-agent
+/plugin marketplace add dashwall-io/dashwall-agent
 /plugin install dashwall@dashwall
 ```
 
