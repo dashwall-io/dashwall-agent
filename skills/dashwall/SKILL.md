@@ -1,7 +1,7 @@
 ---
 name: dashwall
 description: Build, feed and verify a Dashwall KPI wall — create boards and tiles, push readings through tile webhooks, and read back what the display is actually showing. Use when the user mentions Dashwall, a metrics wall, a KPI screen, an office TV dashboard, or wants live numbers up on a display.
-last-updated: 2026-08-05
+last-updated: 2026-08-21
 ---
 
 # Dashwall
@@ -110,7 +110,7 @@ Read the result properly, because two states look similar and mean opposite thin
 
 | Limit | Value |
 |---|---|
-| Boards | Free: 1. Pro: unlimited |
+| Boards | Free: 1. Pro: 10 |
 | Tiles per board | Free: 3. Pro: 12 |
 | Webhook rate | 60 requests per minute, per tile |
 | Stored history | 500 readings per tile; the oldest fall off |
