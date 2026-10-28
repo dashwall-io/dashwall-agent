@@ -61,6 +61,8 @@ authentication, which is why that token is worth protecting.
 | `PUT` | `/api/boards/{boardId}/tiles/order` | Reorder the board's tiles |
 | `DELETE` | `/api/boards/{boardId}/tiles/{id}` | Removes the tile and its history |
 | `GET` | `/api/boards/{boardId}/tiles/{id}/history` | `?limit=` (1–500, default 30), oldest first |
+| `GET` | `/api/boards/{boardId}/tiles/{id}/rollups` | `?period=hour` (last 7 days) or `day` (last 90); one bucket each with `last`, `min`, `max`, `avg` |
+| `GET` | `/api/boards/{boardId}/tiles/{id}/visitors` | Visitors tiles: people now and over 24 h, by referrer and country, plus the `snippet` and `lastPingAt` |
 
 > **`PUT` on a tile is a full replace, not a patch.** Any field you omit resets to its default —
 > so a request meant to rename a tile will silently clear its target, milestone and
@@ -83,6 +85,14 @@ plus `recordedAt`.
 
 Rate limited to 60 requests per minute per tile. Every response carries `X-RateLimit-Limit`,
 `X-RateLimit-Remaining` and `X-RateLimit-Reset`; a 429 tells you how many seconds to wait.
+
+A visitors tile does not take this webhook: it answers 422. Its readings come from the snippet
+on the customer's site, which pings `POST /api/v/{tileId}` from the browser. That route is not
+an API for you to call; a ping from anywhere but a page on the tile's `site` is refused.
+
+Raw history keeps 500 readings per tile. For a number, chart or visitors tile, the `rollups`
+route above keeps hourly summaries for 90 days and daily ones for good, and week or month
+comparisons fall back to them once the raw rows are gone.
 
 ## Reading the account
 

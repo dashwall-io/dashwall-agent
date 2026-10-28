@@ -1,7 +1,7 @@
 {
   "name": "dashwall",
   "description": "Build, feed and verify a live KPI wall with Dashwall — boards, tiles, webhook readings, and reading back what the display actually shows",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "author": {
     "name": "Dashwall",
     "url": "https://www.dashwall.io"

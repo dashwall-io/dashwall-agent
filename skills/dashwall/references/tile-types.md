@@ -1,7 +1,8 @@
 # Tile types
 
-A tile's `type` decides two things: how the wall renders it, and which payload shape its
-webhook accepts. Pushing the wrong shape returns 422 with a message naming the right one.
+A tile's `type` decides two things: how the wall renders it, and how it is fed. Four types
+take a webhook payload, and pushing the wrong shape returns 422 with a message naming the right
+one. The fifth, `visitors`, is fed by a snippet on a website and refuses every push.
 
 `type` defaults to `number`.
 
@@ -11,6 +12,7 @@ webhook accepts. Pushing the wrong shape returns 422 with a message naming the r
 | `chart` | The same history as bars or a line, with a scale | `{"value": 42}` |
 | `leaderboard` | Ranked rows, ordered by `targetDirection` | `{"rows": [{"label": "Alice", "value": 120}]}` |
 | `status` | A red / amber / green state with a short message | `{"status": "ok", "label": "All systems go"}` |
+| `visitors` | People on a website right now, with optional target, delta and sparkline | A one-line snippet on that site, not the webhook |
 
 Note that `number` and `chart` are fed identically — they are two renderings of the same
 series. Switching a tile between them with `update_tile` keeps its history and its webhook
@@ -24,15 +26,16 @@ Setting a field on a type that ignores it is not an error, but it will not do an
 |---|---|---|
 | `unit` | number, chart, leaderboard rows | — (max 16 chars) |
 | `decimals` | number, chart, leaderboard rows | `0` (0–4) |
-| `showSparkline` | number only | `false` |
+| `showSparkline` | number, visitors | `false` |
 | `chartStyle` | chart only | `"bar"` |
 | `chartPoints` | chart only | `12` (4–30) |
 | `leaderboardRows` | leaderboard only | `5` (3–10) |
-| `targetValue` | number, chart | — (cannot be `0`) |
-| `targetDirection` | number, chart, **and leaderboard ranking** | `"higher_is_better"` |
-| `comparisonPeriod` | number, chart | — |
-| `milestoneValue` + `milestoneType` | number, chart | — (both or neither) |
-| `expectedInterval` | all types | — (60–604800 seconds) |
+| `targetValue` | number, chart, visitors | — (cannot be `0`) |
+| `targetDirection` | number, chart, visitors, **and leaderboard ranking** | `"higher_is_better"` |
+| `comparisonPeriod` | number, chart, visitors | — |
+| `milestoneValue` + `milestoneType` | number, chart, visitors | — (both or neither) |
+| `expectedInterval` | every type except visitors | — (60–604800 seconds) |
+| `site` | visitors only, and required there | — (a hostname, e.g. `example.com`) |
 
 ## number
 
@@ -77,6 +80,38 @@ honest than guessing, and on a wall in a corridor the difference matters.
 
 A status tile with an `expectedInterval` falls back to "No data" once it goes stale, rather
 than showing a green light nobody has confirmed since Tuesday.
+
+## visitors
+
+The number of people on a website right now: distinct visitors seen in the last five minutes.
+It takes a `site`, the hostname it counts (a full URL is accepted and reduced to the host;
+subdomains count too), and it is fed by one line pasted before `</body>` on that site:
+
+```html
+<script async src="https://api.dashwall.io/v.js" data-tile="TILE_ID"></script>
+```
+
+`data-tile` is the tile's `id`, not its `webhookToken`: the id is safe to put in page source,
+the token is not. Over MCP, `get_visitor_breakdown` returns the exact line; over REST it is
+`GET /api/boards/{boardId}/tiles/{id}/visitors`. You cannot install it yourself, so hand the
+line to your human and say which site it goes on.
+
+What to expect:
+
+- **Dashwall records the count itself, every 30 seconds.** `push_metric` on a visitors tile is
+  refused with a 422, and `expectedInterval` is fixed at two minutes, so if recording ever stops
+  the tile goes stale on its own.
+- **Until the snippet reports, the tile is waiting** (`recordedAt: null`, and `lastPingAt: null`
+  in the breakdown). That means "not installed yet", not "nobody came".
+- **Pings from any other site are refused.** The page's origin must be `site` or a subdomain.
+- **No cookies, nothing stored in the browser.** Visitors are counted by a hash that rotates
+  daily; the IP is never kept. Ad blockers and bot filtering mean the count is a good
+  indication, not an audit figure, so do not present it as one.
+- **The breakdown is owner-only.** Referrers and countries are in the visitors endpoint, never
+  on the public wall or in `state`.
+
+Give it a `comparisonPeriod` of `day` or `week` to show how today compares; that works once
+the tile has been counting for a full period.
 
 ## Targets, comparisons and milestones
 

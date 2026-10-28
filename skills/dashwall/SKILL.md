@@ -1,7 +1,7 @@
 ---
 name: dashwall
-description: Build, feed and verify a Dashwall KPI wall — create boards and tiles, push readings through tile webhooks, and read back what the display is actually showing. Use when the user mentions Dashwall, a metrics wall, a KPI screen, an office TV dashboard, or wants live numbers up on a display.
-last-updated: 2026-08-21
+description: Build, feed and verify a Dashwall KPI wall — create boards and tiles, push readings through tile webhooks, put live website visitors on the wall with a snippet, and read back what the display is actually showing. Use when the user mentions Dashwall, a metrics wall, a KPI screen, an office TV dashboard, or wants live numbers up on a display.
+last-updated: 2026-10-29
 ---
 
 # Dashwall
@@ -94,6 +94,10 @@ Send the shape the tile's type accepts — `{"value": …}` for number and chart
 `{"rows": […]}` for leaderboards, `{"status": …}` for status tiles. Sending the wrong one gets
 a 422 naming the shape that tile does accept.
 
+A `visitors` tile is the exception: it takes no pushes at all. It counts the people on a
+website from a one-line snippet on that site, which you hand to your human to paste. See
+`references/tile-types.md` for the line and what to expect while it is not installed yet.
+
 ## Verify before you say it works
 
 Do not report a wall as done until you have read it back with `get_board_state` (or
@@ -113,7 +117,7 @@ Read the result properly, because two states look similar and mean opposite thin
 | Boards | Free: 1. Pro: 10 |
 | Tiles per board | Free: 3. Pro: 12 |
 | Webhook rate | 60 requests per minute, per tile |
-| Stored history | 500 readings per tile; the oldest fall off |
+| Stored history | 500 readings per tile; hourly summaries for 90 days and daily ones for good on number, chart and visitors tiles |
 
 Tile types, targets and comparisons are **not** plan-gated — only the counts differ, so never
 tell a user that a chart or a leaderboard needs an upgrade.

@@ -67,7 +67,7 @@ skills/dashwall/
 ├── SKILL.md                    # when to reach for Dashwall, and how to build a wall well
 └── references/
     ├── rest-api.md             # endpoints, auth, scopes, error shapes
-    └── tile-types.md           # the four tile types and which fields apply to each
+    └── tile-types.md           # the five tile types and which fields apply to each
 ```
 
 Only the description at the top of `SKILL.md` sits in your agent's context permanently. The body
